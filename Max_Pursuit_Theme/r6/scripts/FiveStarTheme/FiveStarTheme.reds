@@ -97,8 +97,8 @@ public class FiveStarThemeSystem extends ScriptableSystem {
         settings.loop = true;
         settings.volume = 0.40;
         settings.region = new AudioRegion();
-        settings.region.starts = 1.5;
-        settings.region.ends = 64.0;
+        settings.region.starts = 0.863;
+        settings.region.ends = 63.363;
         settings.affectedByTimeDilation = false;
         settings.fadeIn = LinearTween.Immediate(1.5);
         this.theme = DynamicSoundEvent.Create(n"m1nsook_fivestar_theme", settings);
@@ -109,7 +109,7 @@ public class FiveStarThemeSystem extends ScriptableSystem {
         // Set only the audio engine's heat, not the gameplay prevention system.
         this.SuppressNativePursuit();
         player.QueueEvent(this.theme);
-        FTLog("[FiveStarTheme] START requested: gain=0.40; intro=0; loop=1.5..64; crossfade=1.5s");
+        FTLog("[FiveStarTheme] START requested: gain=0.40; intro=0; loop=0.863..63.363; crossfade=1.5s");
     }
 
     private func SuppressNativePursuit() -> Void {
