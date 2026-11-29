@@ -19,6 +19,7 @@ on:
           - Tiny_Mike_Be_Gone
           - Action_Blocked_Fix
           - Serce_Main_Menu_Music
+          - Max_Pursuit_Theme
           - UndiscoverMe
           - UndiscoverMe_Teleporter
           - UndiscoverMe_Polish
@@ -58,6 +59,16 @@ jobs:
           VERSION: ${{ inputs.version }}
           NEXUS_ID: ${{ inputs.nexus_id }}
         run: python3 scripts/package_release.py --mod "$MOD" --tag "$VERSION" --nexus-id "$NEXUS_ID" --output dist
+
+      - name: Validate Max Pursuit Theme audio
+        if: inputs.mod == 'Max_Pursuit_Theme'
+        shell: bash
+        run: |
+          set -euo pipefail
+          audio="Max_Pursuit_Theme/r6/audioware/FiveStarTheme/five_star_theme.ogg"
+          ffmpeg -nostdin -v error -xerror -i "$audio" -map 0:a:0 -f null -
+          duration="$(ffprobe -v error -select_streams a:0 -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$audio")"
+          python3 -c 'import sys; d=float(sys.argv[1]); assert 63.99 <= d <= 64.1, f"Expected 64-second loop asset, got {d}s"' "$duration"
 
       - name: Publish standalone release
         shell: bash
