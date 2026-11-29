@@ -1,0 +1,11 @@
+version: 1.0.0
+music:
+  m1nsook_fivestar_theme:
+    file: ./five_star_theme.ogg
+    usage: streaming
+    settings:
+      volume: 0.40
+      loop: true
+      region:
+        starts: 1500ms
+        ends: 64s
