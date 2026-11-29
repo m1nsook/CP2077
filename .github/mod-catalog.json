@@ -103,5 +103,13 @@
     "m1arc": "-",
     "description": "Replaces main menu music with You Can't Run From Me from 102.0 HKGN FM.",
     "status": "auto"
-  }
+  },
+    {
+    "path": "Max_Pursuit_Theme",
+    "name": "Max Pursuit Theme",
+    "nexus_id": 39836,
+    "m1arc": "-",
+    "description": "Adds new 5 Star Pursuit Theme",
+    "status": "auto"
+  },
 ]
