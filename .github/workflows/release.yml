@@ -46,7 +46,7 @@ jobs:
     name: Release ${{ inputs.mod }} ${{ inputs.version }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -59,6 +59,18 @@ jobs:
           VERSION: ${{ inputs.version }}
           NEXUS_ID: ${{ inputs.nexus_id }}
         run: python3 scripts/package_release.py --mod "$MOD" --tag "$VERSION" --nexus-id "$NEXUS_ID" --output dist
+
+      - name: Ensure audio validation tools are installed
+        if: inputs.mod == 'Max_Pursuit_Theme'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
 
       - name: Validate Max Pursuit Theme audio
         if: inputs.mod == 'Max_Pursuit_Theme'
