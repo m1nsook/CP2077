@@ -69,5 +69,14 @@
     "name": "Serce — Main Menu Music",
     "summary": "Replaces main menu music with Serce from 102.0 HKGN FM. Requires Immersive Main Menu Audio, Audioware and REDscript. The original audio is not included in the GitHub package.",
     "package_type": "local_audio"
+  },
+  "Max_Pursuit_Theme": {
+    "name": "Max Pursuit Theme",
+    "summary": "Adds a dedicated five-star MaxTac pursuit theme with seamless looping and automatic transitions. Requires REDscript, Audioware and its dependencies. No CET or M1 Arc required.",
+    "required_files": [
+      "r6/scripts/FiveStarTheme/FiveStarTheme.reds",
+      "r6/audioware/FiveStarTheme/manifest.yml",
+      "r6/audioware/FiveStarTheme/five_star_theme.ogg"
+    ]
   }
 }

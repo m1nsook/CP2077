@@ -100,6 +100,20 @@ def build(mod: str, version: str, output: Path, nexus_id: str = "") -> Path:
     files = tracked_source_files(mod) if is_sources or is_local_audio else tracked_install_files(mod)
     if not files:
         raise ValueError(f"No tracked installable files in {mod}/")
+    required_files = metadata.get("required_files", [])
+    if not isinstance(required_files, list) or not all(isinstance(p, str) for p in required_files):
+        raise ValueError("Invalid required_files metadata")
+    tracked = {PurePosixPath(*path.parts[1:]).as_posix(): path for path in files}
+    for required in required_files:
+        path = tracked.get(required)
+        if path is None:
+            raise ValueError(f"Required release file missing or untracked: {required}")
+        if Path(str(path)).stat().st_size == 0:
+            raise ValueError(f"Required release file is empty: {required}")
+        if path.suffix.lower() == ".ogg":
+            with Path(str(path)).open("rb") as src:
+                if src.read(4) != b"OggS":
+                    raise ValueError(f"Invalid OGG audio: {required}")
     output.mkdir(parents=True, exist_ok=True)
     zip_filename = mod.replace("_", "-") + "-" + version + ".zip"
     zip_path = output / zip_filename
@@ -110,6 +124,12 @@ def build(mod: str, version: str, output: Path, nexus_id: str = "") -> Path:
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, Path(str(path)).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+
+    with ZipFile(zip_path) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("Release ZIP integrity check failed")
+        if set(archive.namelist()) != set(tracked):
+            raise ValueError("Release ZIP contents differ from tracked package files")
 
     digest = sha256(zip_path)
     release_tag = mod.lower().replace("_", "-") + "-" + version

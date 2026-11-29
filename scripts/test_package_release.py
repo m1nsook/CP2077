@@ -108,6 +108,34 @@ class OneModReleaseTest(unittest.TestCase):
                     build("UndiscoverMe", "1.0.0", Path("dist"), nexus_id=value)
         self.assertFalse(Path("dist").exists())
 
+    def test_required_audio_missing_empty_or_invalid_blocks_release(self):
+        meta = json.loads(Path(".github/mod-descriptions.json").read_text("utf-8"))
+        audio = "r6/audioware/Theme/theme.ogg"
+        script = "r6/scripts/Theme/main.reds"
+        meta["Theme"] = {"name": "Theme", "summary": "Music mod.", "required_files": [script, audio]}
+        self.make_file(".github/mod-descriptions.json", json.dumps(meta))
+        self.make_file("Theme/" + script, "script")
+        subprocess.check_call(["git", "add", "-A"])
+        with self.assertRaisesRegex(ValueError, "missing or untracked"):
+            build("Theme", "1.0.0", Path("dist"))
+        self.make_file("Theme/" + audio, "OggSfixture")
+        with self.assertRaisesRegex(ValueError, "missing or untracked"):
+            build("Theme", "1.0.0", Path("dist"))
+        self.make_file("Theme/" + audio, "")
+        subprocess.check_call(["git", "add", "-A"])
+        with self.assertRaisesRegex(ValueError, "empty"):
+            build("Theme", "1.0.0", Path("dist"))
+        self.make_file("Theme/" + audio, "not audio")
+        with self.assertRaisesRegex(ValueError, "Invalid OGG"):
+            build("Theme", "1.0.0", Path("dist"))
+        self.assertFalse(Path("dist").exists())
+        self.make_file("Theme/" + audio, "OggSfixture")
+        path = build("Theme", "1.0.0", Path("dist"))
+        with ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(archive.read(audio), b"OggSfixture")
+            self.assertEqual(set(archive.namelist()), {audio, script})
+
     def test_reject_unknown_mod_or_invalid_version(self):
         for mod, version in [("OtherMod", "v0.1.0"), ("UndiscoverMe", "v0.1.0;echo hacked"), ("UndiscoverMe", "../v0.1.0")]:
             with self.subTest(mod=mod, version=version):
