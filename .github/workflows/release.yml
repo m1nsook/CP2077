@@ -80,7 +80,7 @@ jobs:
           audio="Max_Pursuit_Theme/r6/audioware/FiveStarTheme/five_star_theme.ogg"
           ffmpeg -nostdin -v error -xerror -i "$audio" -map 0:a:0 -f null -
           duration="$(ffprobe -v error -select_streams a:0 -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$audio")"
-          python3 -c 'import sys; d=float(sys.argv[1]); assert 63.99 <= d <= 64.1, f"Expected 64-second loop asset, got {d}s"' "$duration"
+          python3 -c 'import sys; d=float(sys.argv[1]); assert 63.363 <= d <= 63.373, f"Expected trimmed 63.363-second loop asset, got {d}s"' "$duration"
 
       - name: Publish standalone release
         shell: bash

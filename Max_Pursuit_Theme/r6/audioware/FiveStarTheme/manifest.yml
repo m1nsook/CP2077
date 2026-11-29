@@ -7,5 +7,5 @@ music:
       volume: 0.40
       loop: true
       region:
-        starts: 1500ms
-        ends: 64s
+        starts: 863ms
+        ends: 63363ms
