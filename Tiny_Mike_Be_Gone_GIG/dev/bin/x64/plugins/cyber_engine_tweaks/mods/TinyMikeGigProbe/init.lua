@@ -1,9 +1,14 @@
--- Tiny Mike Be Gone (GIG) / development-only CET probe 0.1.0
+-- Tiny Mike Be Gone (GIG) / development-only CET probe 0.2.0
 -- No vanilla facts are written. No vanilla entity is destroyed.
 local M = {}
 local seat = { x = -1436.340454, y = 1014.116760, z = 16.549995 }
 local facts = { "sts_wat_kab_01_done", "sts_wat_kab_01_finished" }
 local last, armed, elapsed = {}, false, 0
+-- Main entrance geometry from the author's in-game inspector and player samples.
+-- This is a local crossing diagnostic only, not a club membership detector.
+local door = { x = -1458.489, y = 1025.615, z = 16.896 }
+local axisX, axisY = 0.0900, 0.99594 -- normalized inside -> outside XY
+local previous, side, doorElapsed = nil, nil, 0
 local template, spawnID
 local function log(s)
   s = "[TinyMikeGIG] " .. tostring(s)
@@ -20,6 +25,33 @@ local function xyz(p)
 end
 local function distance(p)
   return math.sqrt((p.x-seat.x)^2 + (p.y-seat.y)^2 + (p.z-seat.z)^2)
+end
+local function doorway(p)
+  local dx, dy = p.x-door.x, p.y-door.y
+  return dx*axisX+dy*axisY, -dx*axisY+dy*axisX, p.z-door.z
+end
+local function resetDoor()
+  previous, side = nil, nil
+end
+local function sampleDoor(p)
+  local along, across, height = doorway(p)
+  if math.abs(along)>4.5 or math.abs(across)>2.0 or math.abs(height)>1.5 then
+    resetDoor()
+    return
+  end
+  if previous then
+    local step = math.sqrt((p.x-previous.x)^2+(p.y-previous.y)^2+(p.z-previous.z)^2)
+    if step>3.0 then resetDoor() end
+  end
+  previous = {x=p.x,y=p.y,z=p.z}
+  local nextSide = along < -0.5 and "INSIDE" or (along > 0.5 and "OUTSIDE" or nil)
+  if not nextSide then return end
+  if side and side ~= nextSide then
+    log("DOOR candidate " .. side .. " -> " .. nextSide .. " xyz=" .. xyz(p))
+  elseif not side then
+    log("DOOR baseline " .. nextSide .. " xyz=" .. xyz(p))
+  end
+  side = nextSide
 end
 local function player()
   local p = Game.GetPlayer()
@@ -53,11 +85,14 @@ function M.mark(label)
     local p = player():GetWorldPosition()
     log("MARK " .. tostring(label or "position") .. " xyz=" .. xyz(p)
       .. string.format(" seatDistance=%.3f", distance(p)))
+    local along, across, height = doorway(p)
+    log(string.format("DOOR geometry along=%.3f across=%.3f height=%.3f",along,across,height))
     snapshot(true)
   end)
 end
 function M.start()
-  last, elapsed, armed = {}, 0, true
+  last, elapsed, armed, doorElapsed = {}, 0, true, 0
+  resetDoor()
   M.mark("START")
   attempt("Codeware", function() log("Codeware ready=" .. tostring(system():IsReady())) end)
 end
@@ -137,7 +172,7 @@ function M.cleanup()
   end)
 end
 registerForEvent("onInit", function()
-  log("0.1.0 loaded; use GetMod('TinyMikeGigProbe').start()")
+  log("0.2.0 loaded; use GetMod('TinyMikeGigProbe').start()")
   attempt("dialogue observer", function()
     Observe("InteractionUIBase", "OnDialogsData", function()
       if not armed then return end
@@ -154,6 +189,14 @@ registerForEvent("onInit", function()
 end)
 registerForEvent("onUpdate", function(dt)
   if not armed then return end
+  doorElapsed = doorElapsed + dt
+  if doorElapsed >= 0.10 then
+    doorElapsed = 0
+    attempt("door sample", function()
+      local p = Game.GetPlayer()
+      if p then sampleDoor(p:GetWorldPosition()) else resetDoor() end
+    end)
+  end
   elapsed = elapsed + dt
   if elapsed < 1 then return end
   elapsed = 0

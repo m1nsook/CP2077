@@ -1,4 +1,6 @@
-# Diagnostic test 0.1.0
+# Diagnostic test 0.2.0
+
+The initial coordinate survey is complete; see [world findings](world-findings.md). You do not need to repeat manual coordinate measurements.
 
 ## Install
 
@@ -19,17 +21,11 @@ Talk normally, complete every available conversation option, then:
 GetMod("TinyMikeGigProbe").mark("AFTER_DIALOGUE")
 ```
 
-At the inside and outside of the entrance respectively:
+Walk out through the main entrance, then return normally. The probe should log `DOOR candidate INSIDE -> OUTSIDE` and the reverse. Also approach the door and back away without crossing, if convenient. No extra console commands at the door are necessary.
+
+When finished:
 
 ```lua
-GetMod("TinyMikeGigProbe").mark("ENTRANCE_INSIDE")
-GetMod("TinyMikeGigProbe").mark("ENTRANCE_OUTSIDE")
-```
-
-Return to Mike's table and mark the position near it:
-
-```lua
-GetMod("TinyMikeGigProbe").mark("TABLE")
 GetMod("TinyMikeGigProbe").stop()
 ```
 
