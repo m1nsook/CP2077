@@ -59,7 +59,7 @@ jobs:
           ctrl = Path("Kineticle/Native/Controllers/M1Arc")
           m = json.loads((ctrl/"red4ext/plugins/m1arc/mods/m1nsook.kineticle/mod.json").read_text(encoding="utf-8"))
           assert m["format"] == 1 and m["id"] == "m1nsook.kineticle"
-          assert m["version"] == "1.0.0" and m["requires"]["m1arc"] == "1.0.1"
+          assert m["version"] == "1.0.0" and m["requires"]["m1arc"] == "1.1.0"
           assert (core/"red4ext/plugins/Kineticle/Kineticle.dll").is_file()
           assert not list(core.rglob("*.reds"))
           assert (ctrl.parent/"release-version.txt").is_file() == False

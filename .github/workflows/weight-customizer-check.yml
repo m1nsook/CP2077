@@ -21,7 +21,7 @@ jobs:
         run: python3 Weight_Customizer/tools/validate_weight_customizer.py
       - name: Package and check one game-root ZIP
         run: |
-          python3 scripts/package_release.py --mod Weight_Customizer --tag 0.1.0-dev.1 --output dist
+          python3 scripts/package_release.py --mod Weight_Customizer --tag 1.0.1-dev.1 --output dist
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile

@@ -7,7 +7,7 @@ manifest = json.loads((root / "mod.json").read_text(encoding="utf-8"))
 settings = json.loads((root / "settings.json").read_text(encoding="utf-8"))
 source = (mod / "r6/scripts/CameraKiller/CameraKiller.reds").read_text(encoding="utf-8")
 assert manifest["id"] == "m1nsook.camera-killer"
-assert manifest["requires"]["m1arc"] == "1.0.1"
+assert manifest["requires"]["m1arc"] == "1.1.0"
 assert len(settings) == 1 and settings[0]["id"] == "enabled"
 assert settings[0]["kind"] == "boolean" and settings[0]["default"] is True
 for lang in ("en_US", "pl_PL", "ko_KR"):

@@ -32,7 +32,7 @@ assert "native func M1Arc_Breach" not in source  # contained in the optional API
 
 assert manifest["format"] == 1
 assert manifest["id"] == mod.name
-assert manifest["requires"]["m1arc"] == "1.0.0"
+assert manifest["requires"]["m1arc"] == "1.1.0"
 assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
 assert len(schema) == 1 and schema[0]["id"] == "enabled"
 assert schema[0]["kind"] == "boolean"

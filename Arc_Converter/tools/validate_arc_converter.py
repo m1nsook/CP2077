@@ -12,8 +12,8 @@ settings = json.loads((moddir / "settings.json").read_text(encoding="utf-8"))
 assert manifest["format"] == 1
 assert manifest["id"] == moddir.name
 assert manifest["name"] == "Arc Converter - Automatic Item Processing"
-assert manifest["requires"]["m1arc"] == "1.0.1"
-assert manifest["version"] == "1.0.1"
+assert manifest["requires"]["m1arc"] == "1.1.0"
+assert manifest["version"] == "1.0.2"
 assert manifest["scope"] == "Crafting"
 
 ids = [s["id"] for s in settings]

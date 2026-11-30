@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Weight Customizer against the M1 Arc 1.0.0 manifest contract.
+"""Validate Weight Customizer against the M1 Arc 1.1.0 manifest contract.
 
 This offline test is not a replacement for game REDscript compilation.
 """
@@ -24,7 +24,7 @@ def main():
     assert manifest["scope"] == "Gameplay"
     assert isinstance(manifest["shortDesc"], str) and len(manifest["shortDesc"].encode("utf-8")) <= 180
     assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
-    assert manifest["requires"] == {"m1arc": "1.0.0"}
+    assert manifest["requires"] == {"m1arc": "1.1.0"}
 
     assert isinstance(schema, list) and len(schema) == 2
     assert {row["id"] for row in schema} == {"enabled", "limit"}
