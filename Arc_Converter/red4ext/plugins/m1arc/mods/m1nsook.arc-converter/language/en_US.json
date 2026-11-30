@@ -240,5 +240,23 @@
       "description": "Check both active weapons using native game APIs; shared ammo is crafted only once.",
       "group": "Optional compatibility"
     }
+  },
+  "description": "Automatically sell or disassemble selected newly acquired weapons and clothing, replenish ammunition, and process junk and consumables. Configure each category independently.",
+  "tabs": {
+    "general": {
+      "label": "General"
+    },
+    "equipment": {
+      "label": "Equipment"
+    },
+    "ammunition": {
+      "label": "Ammunition"
+    },
+    "junk": {
+      "label": "Junk"
+    },
+    "consumables": {
+      "label": "Consumables"
+    }
   }
 }
