@@ -32,7 +32,9 @@ jobs:
       - name: Parse each optional REDscript controller separately
         shell: pwsh
         run: |
-          ./Daemon/tools/check_redscript_cli.ps1 -SourceRoots @("Kineticle/Native/Controllers/M1Arc/r6/scripts")
+          New-Item -ItemType Directory ".ci/m1arc-api" -Force | Out-Null
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/m1nsook/m1arc/dbe0a5f15658da5dded938f52e333830810e26e1/r6/scripts/m1arc/M1Arc.reds" -OutFile ".ci/m1arc-api/M1Arc.reds"
+          ./Daemon/tools/check_redscript_cli.ps1 -SourceRoots @("Kineticle/Native/Controllers/M1Arc/r6/scripts", ".ci/m1arc-api")
           if ($LASTEXITCODE -ne 0) { throw "M1 Arc parse failed" }
           ./Daemon/tools/check_redscript_cli.ps1 -SourceRoots @("Kineticle/Native/Controllers/NSUI/r6/scripts")
           if ($LASTEXITCODE -ne 0) { throw "NSUI scope parse failed" }

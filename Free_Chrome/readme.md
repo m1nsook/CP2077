@@ -1,9 +1,9 @@
 # Free Chrome — All Cyberware Costs 0 Humanity
 
-Version 1.1.0 — M1 Arc integration for Cyberpunk 2077 2.50.
+Version 1.1.1 — M1 Arc integration for Cyberpunk 2077 2.50.
 
 ## Requirements
-- RED4ext, redscript, TweakXL and M1 Arc 1.0.1 or newer.
+- RED4ext, redscript, TweakXL and M1 Arc 1.1.0 or newer.
 - CET, Native Settings UI and Mod Settings are no longer required.
 
 ## Upgrade

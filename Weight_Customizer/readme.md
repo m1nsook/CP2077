@@ -12,7 +12,7 @@ and other mods' modifiers alone.
 - Cyberpunk 2077 **2.50**
 - RED4ext
 - redscript
-- **M1 Arc 1.0.0 or newer**
+- **M1 Arc 1.1.0 or newer**
 
 ## Installation
 

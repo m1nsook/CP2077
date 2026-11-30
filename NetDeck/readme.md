@@ -1,6 +1,6 @@
 # NetWatch Σ MK.1 — NETWORM
 
-Cyberpunk 2077 2.50 · M1 Arc integration · **1.0.0 release candidate**
+Cyberpunk 2077 2.50 · M1 Arc integration · **1.0.1**
 
 The original NetWatch Σ MK.1 cyberdeck uses its existing save-compatible item ID `Items.NESTCyberdeck`. NETWORM is a built-in quickhack for computers, connected devices, eligible hostile NPCs and (with Carhacker) supported vehicles. Does not replace vanilla Ping.
 
@@ -9,7 +9,7 @@ The original NetWatch Σ MK.1 cyberdeck uses its existing save-compatible item I
 - Cyberpunk 2077 2.50 and **Phantom Liberty**
 - RED4ext and REDscript
 - TweakXL and Codeware
-- [M1 Arc 1.0.0+](https://github.com/m1nsook/m1arc)
+- [M1 Arc 1.1.0+](https://github.com/m1nsook/m1arc)
 
 **CET is not required.** Remove any previously installed `bin/x64/plugins/cyber_engine_tweaks/mods/NetDeckSettings` and `NetDeckDiagnostics` folders from older test builds. They are not included in the release.
 
@@ -33,7 +33,7 @@ Seven live, persistent controls, identical in range/default to the previous CET 
 | Maximum affected targets | 8–160 | 120 |
 | Relay fanout | 1–16 | 10 |
 
-Adjust the seven controls individually through M1 Arc. These advanced values retain the existing NETWORM defaults; changes apply to the loaded player within about half a second, including after loading another save.
+Adjust the seven controls in the NETWORM tab; the Cyberdeck tab contains the inventory grant. These advanced values retain the existing NETWORM defaults; changes apply to the loaded player within about half a second, including after loading another save.
 
 ## Features
 
