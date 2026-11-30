@@ -1,4 +1,4 @@
--- Tiny Mike Be Gone (GIG) / development-only CET probe 0.2.0
+-- Tiny Mike Be Gone (GIG) / development-only CET probe 0.3.0
 -- No vanilla facts are written. No vanilla entity is destroyed.
 local M = {}
 local seat = { x = -1436.340454, y = 1014.116760, z = 16.549995 }
@@ -90,9 +90,58 @@ function M.mark(label)
     snapshot(true)
   end)
 end
+local hubCache, activeHub, selectedIndex, lastHubSignature = {}, nil, nil, nil
+local function resetDialogue()
+  hubCache, activeHub, selectedIndex, lastHubSignature = {}, nil, nil, nil
+end
+local function nearMike()
+  if not armed then return false end
+  local p = Game.GetPlayer()
+  return p and distance(p:GetWorldPosition()) <= 5
+end
+local function readHubs(data)
+  if not nearMike() then return end
+  local hubs, signature, cache = data.choiceHubs, {}, {}
+  for _, hub in ipairs(hubs) do
+    local id = tostring(hub.id)
+    local title = tostring(hub.title)
+    local choices = {}
+    local line = "HUB id=" .. id .. " title=" .. title
+    for i, choice in ipairs(hub.choices) do
+      choices[i] = tostring(choice.localizedName)
+      line = line .. " [" .. tostring(i-1) .. "] " .. choices[i]
+    end
+    signature[#signature+1] = line
+    cache[id] = {title=title, choices=choices}
+  end
+  hubCache = cache
+  local key = table.concat(signature, "\n")
+  if key ~= lastHubSignature then
+    lastHubSignature = key
+    if #signature == 0 then log("HUBS empty") end
+    for _, line in ipairs(signature) do log(line) end
+  end
+end
+local function observeSafe(class, method, callback)
+  attempt(class .. "." .. method .. " registration", function()
+    Observe(class, method, function(...)
+      if not armed then return end
+      local ok, err = pcall(callback, ...)
+      if not ok then
+        local message = class .. "." .. method .. ": " .. tostring(err)
+        -- Suppress repeated identical callback failures.
+        M._errors = M._errors or {}
+        if not M._errors[message] then M._errors[message] = true; log("ERROR " .. message) end
+      end
+    end)
+    log("Observer registration requested: " .. class .. "." .. method)
+  end)
+end
 function M.start()
   last, elapsed, armed, doorElapsed = {}, 0, true, 0
   resetDoor()
+  resetDialogue()
+  M._errors = {}
   M.mark("START")
   attempt("Codeware", function() log("Codeware ready=" .. tostring(system():IsReady())) end)
 end
@@ -172,19 +221,40 @@ function M.cleanup()
   end)
 end
 registerForEvent("onInit", function()
-  log("0.2.0 loaded; use GetMod('TinyMikeGigProbe').start()")
-  attempt("dialogue observer", function()
-    Observe("InteractionUIBase", "OnDialogsData", function()
-      if not armed then return end
-      attempt("dialogue event", function()
-        local p = Game.GetPlayer()
-        if p and distance(p:GetWorldPosition()) <= 10 then
-          log("DIALOG UI update near seat (not proof of conversation completion)")
-          snapshot(false)
-        end
-      end)
-    end)
-    log("Dialogue observer registration requested")
+  log("0.3.0 loaded; use GetMod('TinyMikeGigProbe').start()")
+  -- Read only. These are diagnostic candidates; no input is consumed or overridden.
+  observeSafe("InteractionUIBase", "UpdateDialogsData", function(_, data)
+    readHubs(data)
+  end)
+  observeSafe("InteractionUIBase", "OnDialogsData", function(_, value)
+    if not nearMike() then return end
+    -- In CET builds exposing FromVariant, the blackboard callback can be decoded too.
+    if type(FromVariant) == "function" then
+      local data = FromVariant(value)
+      if data then readHubs(data) end
+    end
+    snapshot(false)
+  end)
+  observeSafe("InteractionUIBase", "OnDialogsActivateHub", function(_, id)
+    if not nearMike() then return end
+    local key = tostring(id)
+    if activeHub ~= key then log("ACTIVE HUB " .. key) end
+    activeHub = key
+  end)
+  observeSafe("InteractionUIBase", "OnDialogsSelectIndex", function(_, index)
+    if not nearMike() then return end
+    selectedIndex = tonumber(index)
+  end)
+  observeSafe("PlayerPuppet", "OnAction", function(_, action)
+    if not nearMike() then return end
+    local name = Game.NameToString(action:GetName(action))
+    if name ~= "ChoiceApply" or action:GetType(action).value ~= "BUTTON_PRESSED" then return end
+    local hub = activeHub and hubCache[activeHub]
+    local choice = hub and selectedIndex and hub.choices[selectedIndex+1]
+    log("CHOICE APPLY candidate hub=" .. tostring(activeHub) ..
+      " index=" .. tostring(selectedIndex) .. " title=" .. tostring(hub and hub.title) ..
+      " text=" .. tostring(choice))
+    snapshot(true)
   end)
 end)
 registerForEvent("onUpdate", function(dt)

@@ -1,4 +1,4 @@
-# Diagnostic test 0.2.0
+# Diagnostic test 0.3.0
 
 The initial coordinate survey is complete; see [world findings](world-findings.md). You do not need to repeat manual coordinate measurements.
 
@@ -15,7 +15,7 @@ GetMod("TinyMikeGigProbe").start()
 GetMod("TinyMikeGigProbe").mark("BEFORE_DIALOGUE")
 ```
 
-Talk normally, complete every available conversation option, then:
+Talk normally, selecting each available original dialogue option and allowing spoken lines to finish. The probe now attempts to decode dialogue hub titles, choices, active hub IDs, selected indexes and ChoiceApply button presses. These are candidates, not proof of scene completion. If a method fails, send the error too. Then:
 
 ```lua
 GetMod("TinyMikeGigProbe").mark("AFTER_DIALOGUE")
