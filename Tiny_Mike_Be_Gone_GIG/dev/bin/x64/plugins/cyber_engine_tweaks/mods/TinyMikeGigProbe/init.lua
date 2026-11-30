@@ -1,4 +1,4 @@
--- Tiny Mike Be Gone (GIG) / development-only CET probe 0.3.0
+-- Tiny Mike Be Gone (GIG) / development-only CET probe 0.4.0
 -- No vanilla facts are written. No vanilla entity is destroyed.
 local M = {}
 local seat = { x = -1436.340454, y = 1014.116760, z = 16.549995 }
@@ -9,7 +9,7 @@ local last, armed, elapsed = {}, false, 0
 local door = { x = -1458.489, y = 1025.615, z = 16.896 }
 local axisX, axisY = 0.0900, 0.99594 -- normalized inside -> outside XY
 local previous, side, doorElapsed = nil, nil, 0
-local template, spawnID
+local template, spawnID, appearance
 local function log(s)
   s = "[TinyMikeGIG] " .. tostring(s)
   print(s)
@@ -170,8 +170,19 @@ function M.captureShard()
     local t = target()
     if not t:IsA("ShardCaseContainer") then error("Target is not a ShardCaseContainer") end
     template = t:GetTemplatePath()
+    appearance = nil
     log("Captured vanilla shard template=" .. tostring(template))
     log("Original itemTDBID=" .. tostring(t.itemTDBID))
+  end)
+end
+-- Explicit resource path from Asset Browser; no uncollected shard needed.
+function M.setShardTemplate(path, app)
+  attempt("setShardTemplate", function()
+    assert(not spawnID, "Clean up previous probe first")
+    assert(type(path) == "string" and path:lower():match("shard_case_container%.ent$"), "Copy exact shard_case_container.ent depot path")
+    assert(app == nil or type(app) == "string", "Appearance must be a string")
+    template, appearance = path, app
+    log("Selected template=" .. path .. " appearance=" .. tostring(app))
   end)
 end
 -- Explicit opt-in; use only on a disposable save, never save during this test.
@@ -188,6 +199,7 @@ function M.spawn(x,y,z)
     assert(d <= 8, "Probe must be within 8m of V")
     local spec = NewObject("DynamicEntitySpec")
     spec.templatePath = template
+    if appearance and appearance ~= "" then spec.appearanceName = CName.new(appearance) end
     spec.position = pos
     spec.orientation = p:GetWorldOrientation()
     spec.persistSpawn = false
@@ -221,7 +233,7 @@ function M.cleanup()
   end)
 end
 registerForEvent("onInit", function()
-  log("0.3.0 loaded; use GetMod('TinyMikeGigProbe').start()")
+  log("0.4.0 loaded; use GetMod('TinyMikeGigProbe').start()")
   -- Read only. These are diagnostic candidates; no input is consumed or overridden.
   observeSafe("InteractionUIBase", "UpdateDialogsData", function(_, data)
     readHubs(data)

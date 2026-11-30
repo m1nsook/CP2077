@@ -16,3 +16,7 @@ The departure delay is undecided. Preserve optional Big Pete dialogue where prac
 - [Native gig reference](https://github.com/andreaolivato/cyberpunk-codes/blob/main/docs/new-gig.md)
 
 Runtime shard creation, instance data initialization, dialogue completion and exit boundary are unverified. Do not ship until verified. No vanilla bundles are distributed.
+
+## Localization
+
+[All 19 subtitle languages](docs/localization.md) are a release requirement for new written content.

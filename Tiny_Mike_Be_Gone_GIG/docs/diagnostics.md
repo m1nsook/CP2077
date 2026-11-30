@@ -1,4 +1,4 @@
-# Diagnostic test 0.3.0
+# Diagnostic test 0.4.0
 
 The initial coordinate survey is complete; see [world findings](world-findings.md). You do not need to repeat manual coordinate measurements.
 
@@ -50,3 +50,29 @@ GetMod("TinyMikeGigProbe").cleanup()
 Report whether the case is visible and whether it has a loot prompt. Do not collect an unidentified test shard or save during the test. The probe intentionally does not write itemTDBID, since vanilla shard initialization normally uses world instance data. A visible case alone is not proof of a functioning shard. Cleanup removes only the probe's managed entity. Reload the backup if cleanup fails. Remove the TinyMikeGigProbe folder after testing.
 
 No CI/release workflow added: this is a runtime diagnostic and no compiled game assets are shipped.
+
+## Direct template test (completed saves)
+
+The previous dialogue and main-door tests succeeded. Do not repeat them.
+
+1. In WolvenKit Asset Browser search `shard_case_container.ent`. Copy the exact depot path(s) only. No project extraction, map view, or World Builder. If multiple matches, report all before selecting.
+2. Reload the updated CET probe. On a disposable save, next to Mike's table, set the exact copied path (Lua long brackets preserve backslashes):
+
+```lua
+GetMod("TinyMikeGigProbe").setShardTemplate([[PASTE_EXACT_DEPOT_PATH]])
+```
+
+3. Test the provisional table collision origin plus 0.05m vertically:
+
+```lua
+GetMod("TinyMikeGigProbe").spawn(-1436.674,1015.674,17.545)
+```
+
+4. Close CET, check whether a case exists and where it appears, then:
+
+```lua
+GetMod("TinyMikeGigProbe").status()
+GetMod("TinyMikeGigProbe").cleanup()
+```
+
+Report status and visibility/loot prompt even if there is no interaction. Do not collect or save. This only tests a nonpersistent template, not custom contents. String-to-ResRef conversion and instance initialization remain runtime tests. The height is a provisional coordinate, not verified tabletop height. If anything errors, send the error and reload the backup save; do not modify vanilla assets.
