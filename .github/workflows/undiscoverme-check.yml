@@ -22,7 +22,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory ".ci/m1arc-api" -Force | Out-Null
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/m1nsook/m1arc/8bd94c58869751f89323f5b7c47dd400c57f2bcb/r6/scripts/m1arc/M1Arc.reds" -OutFile ".ci/m1arc-api/M1Arc.reds"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/m1nsook/m1arc/dbe0a5f15658da5dded938f52e333830810e26e1/r6/scripts/m1arc/M1Arc.reds" -OutFile ".ci/m1arc-api/M1Arc.reds"
       - name: Parse REDscript (semantic compilation when game bundle configured)
         shell: pwsh
         env:
@@ -46,7 +46,7 @@ jobs:
           python3 UndiscoverMe/tools/validate_undiscoverme_filters.py
       - name: Package game-root ZIP
         run: |
-          python3 scripts/package_release.py --mod UndiscoverMe --tag 1.1.0-dev.2 --output dist
+          python3 scripts/package_release.py --mod UndiscoverMe --tag 1.1.1-dev.1 --output dist
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile

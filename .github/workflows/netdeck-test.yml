@@ -19,10 +19,10 @@ jobs:
       - name: Test NetDeck and M1 Arc contract
         run: python3 NetDeck/tools/test_netdeck_sources.py
       - name: Build standalone ZIP (no CET)
-        run: python3 NetDeck/tools/pack_test.py --output dist/NetDeck-v1.0.0-rc1.zip
+        run: python3 NetDeck/tools/pack_test.py --output dist/NetDeck-v1.0.1-dev.1.zip
       - name: Verify production release packager
         run: |
-          python3 scripts/package_release.py --mod NetDeck --tag 1.0.0-dev.1 --output release-test
+          python3 scripts/package_release.py --mod NetDeck --tag 1.0.1-dev.1 --output release-test
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
@@ -40,9 +40,9 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: Infiltration-M1Arc-v1.0.0-rc1
+          name: Infiltration-M1Arc-v1.0.1-dev.1
           path: |
-            dist/NetDeck-v1.0.0-rc1.zip
+            dist/NetDeck-v1.0.1-dev.1.zip
             dist/NetDeck-TEST-SHA256SUMS.txt
           if-no-files-found: error
   redscript:
@@ -53,7 +53,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path '.ci/m1arc-api' -Force | Out-Null
-          $commit = '94b2484c54813fb2f1ed9be4d333c6e26fea1dc4'
+          $commit = 'dbe0a5f15658da5dded938f52e333830810e26e1'
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/m1nsook/m1arc/$commit/r6/scripts/m1arc/M1Arc.reds" -OutFile '.ci/m1arc-api/M1Arc.reds'
       - name: REDscript CLI parser (optional semantic compilation with private game bundle)
         shell: pwsh

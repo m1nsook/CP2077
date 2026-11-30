@@ -12,5 +12,6 @@
       "description": "Ustaw całkowity udźwig V. Zmiany działają bez ponownego wczytywania zapisu.",
       "group": "Udźwig"
     }
-  }
+  },
+  "description": "Dostosuj całkowity udźwig V w czasie rzeczywistym. Wyłączenie przywraca udźwig wynikający z gry i innych modów."
 }

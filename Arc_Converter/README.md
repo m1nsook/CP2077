@@ -1,6 +1,6 @@
 # Arc Converter - Automatic Item Processing
 
-Cyberpunk 2077 2.50 mod using RED4ext, redscript and M1 Arc 1.0.1 or newer. No CET dependency.
+Cyberpunk 2077 2.50 mod using RED4ext, redscript and M1 Arc 1.1.0 or newer. No CET dependency.
 
 ## Features
 
@@ -63,7 +63,7 @@ Install into the Cyberpunk 2077 game root:
 - `r6/scripts/ArcConverter/ArcConverterJunk.reds`
 - `red4ext/plugins/m1arc/mods/m1nsook.arc-converter/`
 
-Open **Arc Converter - Automatic Item Processing** in M1 Arc to configure your settings.
+Open **Arc Converter - Automatic Item Processing** in M1 Arc to configure your settings. The General, Equipment, Ammunition, Junk and Consumables tabs organize the existing controls. Disabled categories retain their saved values.
 
 ## Release 1.0.0 — tested in game
 
@@ -79,6 +79,6 @@ Nexus Mods: https://www.nexusmods.com/games/cyberpunk2077/mods/39454
 - Optional Expanded Dual Wielding 3.8 support: native left/right active weapon APIs, distinct ammo pools, alternating priority, one recipe per cycle. Works with or without Much Better Ammo. Both optional switches default off.
 - Existing settings IDs and the existing junk Sell default are preserved. No changes to release workflows.
 
-### M1 Arc 1.0.1 diagnostics
+### M1 Arc diagnostics
 
 Open the Arc Converter Logs panel or use Copy Diagnostics. The session log reports initialization, master/ammo settings, Much Better Ammo script + record availability, and Expanded Dual Wielding's loaded 3.8 tweak marker. Missing optional mods are not errors; a requested but unavailable MBA integration is a warning. The EDW marker indicates loaded tweak data, not CET runtime health; the native both-hand scan works regardless. Activity samples are limited to one per five seconds per processor, and repeated ammo/disassembly warnings to one per thirty seconds per processor. Queued crafting/disassembly is logged as queued, not falsely reported as completed. Payment/rollback failures are logged as errors. Diagnostics use English technical messages.

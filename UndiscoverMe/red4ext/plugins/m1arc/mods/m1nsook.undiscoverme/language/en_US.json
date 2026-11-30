@@ -32,5 +32,6 @@
       "description": "Tarot graffiti markers.",
       "group": "Exploration"
     }
-  }
+  },
+  "description": "Reveal eligible vanilla fast travel, NCPD, Cyberpsycho and Tarot map markers without unlocking destinations or completing quests."
 }

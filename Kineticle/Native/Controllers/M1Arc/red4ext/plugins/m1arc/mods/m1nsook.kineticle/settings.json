@@ -5,7 +5,13 @@
     "label": "Enable Kineticle",
     "default": true,
     "group": "Physics",
-    "description": "Master switch for all Kineticle effects. Configuration is saved by Core."
+    "description": "Master switch for all Kineticle effects. Configuration is saved by Core.",
+    "keywords": [
+      "vehicle",
+      "car",
+      "collision",
+      "mass"
+    ]
   },
   {
     "id": "massMultiplier",
@@ -16,7 +22,17 @@
     "max": 100,
     "step": 1,
     "group": "Physics",
-    "description": "Persistent 1–100x alternative chassis collision mass, capped at 100,000 kg. 1 = vanilla."
+    "description": "Persistent 1–100x alternative chassis collision mass, capped at 100,000 kg. 1 = vanilla.",
+    "enabledWhen": {
+      "setting": "probeEnabled",
+      "equals": true
+    },
+    "keywords": [
+      "vehicle",
+      "car",
+      "collision",
+      "mass"
+    ]
   },
   {
     "id": "includeMotorcycles",
@@ -24,7 +40,17 @@
     "label": "Include motorcycles",
     "default": true,
     "group": "Physics",
-    "description": "Allow Kineticle effects while V drives motorcycles."
+    "description": "Allow Kineticle effects while V drives motorcycles.",
+    "enabledWhen": {
+      "setting": "probeEnabled",
+      "equals": true
+    },
+    "keywords": [
+      "vehicle",
+      "car",
+      "collision",
+      "mass"
+    ]
   },
   {
     "id": "mechanicalProtection",
@@ -32,7 +58,17 @@
     "label": "Mechanical damage protection",
     "default": false,
     "group": "Protection",
-    "description": "Zero the computed vehicle hit values for V's actively driven road vehicle."
+    "description": "Zero the computed vehicle hit values for V's actively driven road vehicle.",
+    "enabledWhen": {
+      "setting": "probeEnabled",
+      "equals": true
+    },
+    "keywords": [
+      "vehicle",
+      "damage",
+      "protection",
+      "restoration"
+    ]
   },
   {
     "id": "gridProtection",
@@ -40,7 +76,17 @@
     "label": "Body deformation restoration",
     "default": false,
     "group": "Protection",
-    "description": "Reset the damage grid after the vanilla destruction callback."
+    "description": "Reset the damage grid after the vanilla destruction callback.",
+    "enabledWhen": {
+      "setting": "probeEnabled",
+      "equals": true
+    },
+    "keywords": [
+      "vehicle",
+      "damage",
+      "protection",
+      "restoration"
+    ]
   },
   {
     "id": "glassProtection",
@@ -48,6 +94,16 @@
     "label": "Glass restoration",
     "default": false,
     "group": "Protection",
-    "description": "Reset glass after the vanilla destruction callback."
+    "description": "Reset glass after the vanilla destruction callback.",
+    "enabledWhen": {
+      "setting": "probeEnabled",
+      "equals": true
+    },
+    "keywords": [
+      "vehicle",
+      "damage",
+      "protection",
+      "restoration"
+    ]
   }
 ]

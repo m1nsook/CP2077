@@ -42,5 +42,14 @@
       "description": "Grants one Items.NESTCyberdeck each click. For use when a ripperdoc does not stock it. Make sure a save is loaded.",
       "group": "Cyberdeck"
     }
+  },
+  "description": "Configure NETWORM upload timing, network propagation and target limits. The Cyberdeck tab also provides an inventory grant when the deck is not stocked.",
+  "tabs": {
+    "networm": {
+      "label": "NETWORM"
+    },
+    "cyberdeck": {
+      "label": "Cyberdeck"
+    }
   }
 }

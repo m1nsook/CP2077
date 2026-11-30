@@ -7,5 +7,6 @@
       "description": "Automatically solve untouched Breach Protocol puzzles. Off by default.",
       "group": "Breach Protocol"
     }
-  }
+  },
+  "description": "Automatically solves untouched Breach Protocol puzzles using the game's native cell-selection system. Enable the feature when you want to skip the puzzle."
 }

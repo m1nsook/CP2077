@@ -9,7 +9,7 @@ Install the Core and one controller from the [release](https://github.com/m1nsoo
 | Package | Requirements |
 | --- | --- |
 | Core | Cyberpunk 2077 2.50, RED4ext 1.31.1 |
-| M1 Arc Controller | REDscript, M1 Arc |
+| M1 Arc Controller | REDscript, M1 Arc 1.1.0+ |
 | NSUI Controller | REDscript, CET, Native Settings UI |
 | Mod Settings Controller | REDscript, Mod Settings |
 

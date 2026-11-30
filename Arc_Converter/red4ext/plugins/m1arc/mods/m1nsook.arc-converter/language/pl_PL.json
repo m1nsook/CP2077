@@ -240,5 +240,23 @@
       "description": "Sprawdzaj obie aktywne bronie; wspólna amunicja jest wytwarzana tylko raz.",
       "group": "Opcjonalna kompatybilność"
     }
+  },
+  "description": "Automatycznie sprzedawaj lub rozkładaj wybraną nowo zdobytą broń i odzież, uzupełniaj amunicję oraz przetwarzaj złom i przedmioty użytkowe. Konfiguruj każdą kategorię osobno.",
+  "tabs": {
+    "general": {
+      "label": "Ogólne"
+    },
+    "equipment": {
+      "label": "Wyposażenie"
+    },
+    "ammunition": {
+      "label": "Amunicja"
+    },
+    "junk": {
+      "label": "Złom"
+    },
+    "consumables": {
+      "label": "Przedmioty użytkowe"
+    }
   }
 }

@@ -7,6 +7,9 @@
   "scope": "Gameplay",
   "shortDesc": "Control V's chassis collision mass and vehicle protection.",
   "requires": {
-    "m1arc": "1.0.1"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/39702",
+  "description": "Adjust collision mass and mechanical, body and glass protection for the road vehicle V is driving. Settings are persisted by Kineticle Core."
 }

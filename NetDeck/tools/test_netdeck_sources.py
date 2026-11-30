@@ -52,7 +52,7 @@ class InfiltrationSourceTests(unittest.TestCase):
   self.assertEqual(MANIFEST["id"],M.name)
   self.assertEqual(MANIFEST["name"],"NetWatch Σ MK.1")
   self.assertEqual(MANIFEST["scope"],"Weapons")
-  self.assertEqual(MANIFEST["requires"],{"m1arc":"1.0.0"})
+  self.assertEqual(MANIFEST["requires"],{"m1arc":"1.1.0"})
   self.assertEqual(len(SETTINGS),8)
   self.assertEqual(len(IDs),8)
   for setting in SETTINGS:

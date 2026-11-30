@@ -7,5 +7,6 @@
       "description": "Wyłączenie jednej kamery wyłącza również pozostałe kwalifikujące się kamery w jej sieci. Wyłączenie opcji zatrzymuje dalsze rozprzestrzenianie, ale nie włącza ponownie kamer.",
       "group": "Ogólne"
     }
-  }
+  },
+  "description": "Wyłączenie kamery wyłącza również kwalifikujące się kamery podłączone do tej samej sieci monitoringu. Przełącznik steruje kolejnymi wyłączeniami."
 }

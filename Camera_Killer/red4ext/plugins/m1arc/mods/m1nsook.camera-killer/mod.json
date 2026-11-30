@@ -2,11 +2,14 @@
   "format": 1,
   "id": "m1nsook.camera-killer",
   "name": "Camera Killer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "민숙 MISO @m1nsook",
   "scope": "Gameplay",
   "shortDesc": "Shut down connected surveillance cameras",
   "requires": {
-    "m1arc": "1.0.1"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/38726",
+  "description": "Disabling a camera also shuts down eligible cameras connected to its surveillance network. The switch controls future propagation."
 }

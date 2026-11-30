@@ -7,5 +7,6 @@
       "description": "Turning off one camera also switches off eligible cameras on its network. Disabling stops future propagation; it does not turn cameras back on.",
       "group": "General"
     }
-  }
+  },
+  "description": "Disabling a camera also shuts down eligible cameras connected to its surveillance network. The switch controls future propagation."
 }

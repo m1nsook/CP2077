@@ -3,7 +3,7 @@ from pathlib import Path
 mod = Path(__file__).resolve().parents[1]
 root = mod / "red4ext/plugins/m1arc/mods/m1nsook.free-chrome"
 src = (mod / "r6/scripts/FreeChrome/FreeChromeSettings.reds").read_text(encoding="utf-8")
-assert json.loads((root / "mod.json").read_text(encoding="utf-8"))["requires"]["m1arc"] == "1.0.1"
+assert json.loads((root / "mod.json").read_text(encoding="utf-8"))["requires"]["m1arc"] == "1.1.0"
 assert json.loads((root / "settings.json").read_text(encoding="utf-8"))[0]["default"] is True
 assert not list(mod.glob("bin/**/*.lua"))
 for x in ("M1Arc_GetBool", "M1Arc_Log", "TweakDBInterface.GetFlat", "TweakDBManager.SetFlat", "cost <= 200", "TinkererVariant_inline", 'Equals(typ, n"Float")', 'NameToString(typ)', "TweakDBManager.UpdateRecord(record)", "extends ScriptableTweak", "protected cb func OnApply()", "M1nsook.FreeChrome.Backup.", "this.Write(backupId, value)", "this.Write(id, original)"):
