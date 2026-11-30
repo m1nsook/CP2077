@@ -12,5 +12,6 @@
       "description": "Set V's total carrying capacity. Changes apply without reloading the save.",
       "group": "Capacity"
     }
-  }
+  },
+  "description": "Adjust V's total carry capacity in real time. Disabling restores the capacity supplied by the game and other mods."
 }

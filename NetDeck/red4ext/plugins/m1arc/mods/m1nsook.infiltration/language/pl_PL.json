@@ -42,5 +42,14 @@
       "description": "Dodaj jeden cyberdeck do ekwipunku V, gdy nie jest dostępny u ripperdoca.",
       "group": "Cyberdeck"
     }
+  },
+  "description": "Konfiguruj czas przesyłania NETWORM, propagację w sieci i limity celów. Karta Cyberdeck umożliwia dodanie cyberdecku do ekwipunku, gdy nie jest dostępny u ripperdoca.",
+  "tabs": {
+    "networm": {
+      "label": "NETWORM"
+    },
+    "cyberdeck": {
+      "label": "Cyberdeck"
+    }
   }
 }
