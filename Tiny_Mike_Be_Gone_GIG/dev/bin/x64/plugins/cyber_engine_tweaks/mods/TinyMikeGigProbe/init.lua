@@ -1,4 +1,4 @@
--- Tiny Mike Be Gone (GIG) / development-only CET probe 0.4.0
+-- Tiny Mike Be Gone (GIG) / development-only CET probe 0.5.0
 -- No vanilla facts are written. No vanilla entity is destroyed.
 local M = {}
 local seat = { x = -1436.340454, y = 1014.116760, z = 16.549995 }
@@ -223,6 +223,41 @@ function M.status()
     end
   end)
 end
+-- Explicit disposable-save test. Never touches a vanilla world container.
+function M.populate(recordName)
+  attempt("populate", function()
+    recordName = recordName or "Items.generic_silly_crime_novel_shard"
+    assert(spawnID, "Spawn a probe first")
+    local e = system():GetEntity(spawnID)
+    assert(e and e:IsA("ShardCaseContainer"), "Managed shard not resolved")
+    local id = TweakDBID.new(recordName)
+    local rec = TweakDB:GetRecord(id)
+    assert(rec and rec:ItemType():Type().value == "Gen_Readable", "Not a valid readable item record")
+    local item = ItemID.FromTDBID(id)
+    local ts = Game.GetTransactionSystem()
+    local function step(label, f)
+      attempt(label, function() log(label .. "=" .. tostring(f())) end)
+    end
+    step("before empty", function() return e:IsEmpty() end)
+    step("before logic", function() return e:IsLogicReady() end)
+    step("before loot initialized", function() return e.wasLootInitalized end)
+    step("mesh", function() return e.shardMesh end)
+    step("assign itemTDBID", function() e.itemTDBID = id; return e.itemTDBID end)
+    -- Avoid duplicate item insertion if the first test is repeated.
+    step("inventory fill", function()
+      if ts:GetItemQuantity(e, item) == 0 then ts:GiveItem(e, item, 1) end
+      return ts:GetItemQuantity(e, item)
+    end)
+    step("EvaluateLootQuality", function() return e:EvaluateLootQuality() end)
+    step("RefereshInteraction", function() return e:RefereshInteraction(player(), true) end)
+    step("after empty", function() return e:IsEmpty() end)
+    step("after logic", function() return e:IsLogicReady() end)
+    step("after loot initialized", function() return e.wasLootInitalized end)
+    step("HUD eligibility", function() return e:ShouldRegisterToHUD() end)
+    step("already read", function() return e:IsShardRead() end)
+  end)
+end
+
 function M.cleanup()
   attempt("cleanup", function()
     if not spawnID then return end
@@ -233,7 +268,7 @@ function M.cleanup()
   end)
 end
 registerForEvent("onInit", function()
-  log("0.4.0 loaded; use GetMod('TinyMikeGigProbe').start()")
+  log("0.5.0 loaded; use GetMod('TinyMikeGigProbe').start()")
   -- Read only. These are diagnostic candidates; no input is consumed or overridden.
   observeSafe("InteractionUIBase", "UpdateDialogsData", function(_, data)
     readHubs(data)
