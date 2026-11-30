@@ -2,11 +2,14 @@
   "format": 1,
   "id": "m1nsook.undiscoverme",
   "name": "UndiscoverMe",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "민숙 MISO @m1nsook",
   "scope": "Locations",
   "shortDesc": "Reveal undiscovered vanilla map markers",
   "requires": {
-    "m1arc": "1.0.1"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/38417",
+  "description": "Reveal eligible vanilla fast travel, NCPD, Cyberpsycho and Tarot map markers without unlocking destinations or completing quests."
 }

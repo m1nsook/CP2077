@@ -2,11 +2,26 @@
   "format": 1,
   "id": "m1nsook.infiltration",
   "name": "NetWatch Σ MK.1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "민숙 MISO @m1nsook",
   "scope": "Weapons",
   "shortDesc": "NETWORM configuration and NetWatch Σ MK.1 inventory access",
   "requires": {
-    "m1arc": "1.0.0"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/39422",
+  "description": "Configure NETWORM upload timing, network propagation and target limits. The Cyberdeck tab also provides an inventory grant when the deck is not stocked.",
+  "tabs": [
+    {
+      "id": "networm",
+      "label": "NETWORM",
+      "icon": "sliders"
+    },
+    {
+      "id": "cyberdeck",
+      "label": "Cyberdeck",
+      "icon": "cube"
+    }
+  ]
 }

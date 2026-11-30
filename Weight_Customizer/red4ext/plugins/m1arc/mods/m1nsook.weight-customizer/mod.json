@@ -2,11 +2,14 @@
   "format": 1,
   "id": "m1nsook.weight-customizer",
   "name": "Weight Customizer",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "author": "민숙 MISO @m1nsook",
   "scope": "Gameplay",
   "shortDesc": "Set V's carry capacity in real time",
   "requires": {
-    "m1arc": "1.0.0"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/39409",
+  "description": "Adjust V's total carry capacity in real time. Disabling restores the capacity supplied by the game and other mods."
 }
