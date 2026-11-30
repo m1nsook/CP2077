@@ -1,4 +1,4 @@
--- Tiny Mike Be Gone (GIG) / development-only CET probe 0.5.0
+-- Tiny Mike Be Gone (GIG) / development-only CET probe 0.5.1
 -- No vanilla facts are written. No vanilla entity is destroyed.
 local M = {}
 local seat = { x = -1436.340454, y = 1014.116760, z = 16.549995 }
@@ -236,7 +236,7 @@ function M.populate(recordName)
     local item = ItemID.FromTDBID(id)
     local ts = Game.GetTransactionSystem()
     local function step(label, f)
-      attempt(label, function() log(label .. "=" .. tostring(f())) end)
+      attempt(label, function() local value = f(); log(label .. "=" .. tostring(value)) end)
     end
     step("before empty", function() return e:IsEmpty() end)
     step("before logic", function() return e:IsLogicReady() end)
@@ -268,7 +268,7 @@ function M.cleanup()
   end)
 end
 registerForEvent("onInit", function()
-  log("0.5.0 loaded; use GetMod('TinyMikeGigProbe').start()")
+  log("0.5.1 loaded; use GetMod('TinyMikeGigProbe').start()")
   -- Read only. These are diagnostic candidates; no input is consumed or overridden.
   observeSafe("InteractionUIBase", "UpdateDialogsData", function(_, data)
     readHubs(data)
