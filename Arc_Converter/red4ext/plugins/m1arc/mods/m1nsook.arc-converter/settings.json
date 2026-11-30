@@ -6,7 +6,12 @@
     "description": "Master switch for automatic item processing.",
     "default": true,
     "group": "General",
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "general",
+    "keywords": [
+      "automatic",
+      "processing"
+    ]
   },
   {
     "id": "disassemble",
@@ -15,7 +20,19 @@
     "description": "Automatically process only newly acquired weapons at the selected tiers. Existing weapons are not scanned.",
     "default": false,
     "group": "Weapons",
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "equipment",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "weapon_action",
@@ -27,7 +44,18 @@
       "Sell"
     ],
     "default": "Disassemble",
-    "group": "Weapons"
+    "group": "Weapons",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "tier1",
@@ -36,7 +64,18 @@
     "description": "Process eligible Tier 1 weapons acquired after enabling the mod.",
     "default": false,
     "group": "Weapons",
-    "presentation": "checkbox"
+    "presentation": "checkbox",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "tier2",
@@ -45,7 +84,18 @@
     "description": "Process eligible Tier 2 weapons acquired after enabling the mod.",
     "default": false,
     "group": "Weapons",
-    "presentation": "checkbox"
+    "presentation": "checkbox",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "tier3",
@@ -54,7 +104,18 @@
     "description": "Process eligible Tier 3 weapons acquired after enabling the mod.",
     "default": false,
     "group": "Weapons",
-    "presentation": "checkbox"
+    "presentation": "checkbox",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "tier4",
@@ -63,7 +124,18 @@
     "description": "Process eligible Tier 4 weapons acquired after enabling the mod.",
     "default": false,
     "group": "Weapons",
-    "presentation": "checkbox"
+    "presentation": "checkbox",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "tier5",
@@ -72,7 +144,18 @@
     "description": "Process eligible Tier 5 weapons acquired after enabling the mod.",
     "default": false,
     "group": "Weapons",
-    "presentation": "checkbox"
+    "presentation": "checkbox",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "disassemble",
+      "equals": true
+    },
+    "keywords": [
+      "weapon",
+      "loot",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_enabled",
@@ -81,7 +164,19 @@
     "description": "Automatically process only newly acquired clothing at selected tiers. Existing clothing is not scanned.",
     "default": false,
     "presentation": "switch",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_action",
@@ -93,7 +188,18 @@
       "Sell"
     ],
     "default": "Disassemble",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_tier1",
@@ -102,7 +208,18 @@
     "description": "Process eligible Tier 1 clothes acquired after enabling the mod.",
     "default": false,
     "presentation": "checkbox",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_tier2",
@@ -111,7 +228,18 @@
     "description": "Process eligible Tier 2 clothes acquired after enabling the mod.",
     "default": false,
     "presentation": "checkbox",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_tier3",
@@ -120,7 +248,18 @@
     "description": "Process eligible Tier 3 clothes acquired after enabling the mod.",
     "default": false,
     "presentation": "checkbox",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_tier4",
@@ -129,7 +268,18 @@
     "description": "Process eligible Tier 4 clothes acquired after enabling the mod.",
     "default": false,
     "presentation": "checkbox",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "clothes_tier5",
@@ -138,7 +288,18 @@
     "description": "Process eligible Tier 5 clothes acquired after enabling the mod.",
     "default": false,
     "presentation": "checkbox",
-    "group": "Clothes"
+    "group": "Clothes",
+    "tab": "equipment",
+    "enabledWhen": {
+      "setting": "clothes_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "clothing",
+      "outfit",
+      "sell",
+      "disassemble"
+    ]
   },
   {
     "id": "ammo",
@@ -147,7 +308,18 @@
     "description": "Use vanilla crafting and components to replenish ammunition for the currently equipped weapon.",
     "default": true,
     "group": "Ammunition",
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "ammunition",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "ammo",
+      "bullets",
+      "crafting"
+    ]
   },
   {
     "id": "threshold",
@@ -158,7 +330,17 @@
     "max": 100,
     "step": 5,
     "default": 25,
-    "group": "Ammunition"
+    "group": "Ammunition",
+    "tab": "ammunition",
+    "enabledWhen": {
+      "setting": "ammo",
+      "equals": true
+    },
+    "keywords": [
+      "ammo",
+      "bullets",
+      "crafting"
+    ]
   },
   {
     "id": "sell_junk",
@@ -167,7 +349,18 @@
     "description": "Process junk and jewelry, including existing stacks, using the selected junk action.",
     "default": false,
     "group": "Junk",
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "junk",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "junk",
+      "jewelry",
+      "eddies"
+    ]
   },
   {
     "id": "junk_action",
@@ -180,6 +373,16 @@
       "Sell",
       "Disassemble",
       "By value"
+    ],
+    "tab": "junk",
+    "enabledWhen": {
+      "setting": "sell_junk",
+      "equals": true
+    },
+    "keywords": [
+      "junk",
+      "jewelry",
+      "eddies"
     ]
   },
   {
@@ -191,7 +394,17 @@
     "default": 500,
     "min": 0,
     "max": 10000,
-    "step": 50
+    "step": 50,
+    "tab": "junk",
+    "enabledWhen": {
+      "setting": "junk_action",
+      "equals": "By value"
+    },
+    "keywords": [
+      "junk",
+      "jewelry",
+      "eddies"
+    ]
   },
   {
     "id": "food_enabled",
@@ -200,7 +413,18 @@
     "label": "Food and drinks",
     "description": "Process eligible existing and newly acquired stacks. Off by default.",
     "default": false,
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "consumables",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
+    ]
   },
   {
     "id": "food_tier1",
@@ -213,6 +437,16 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "food_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
     ]
   },
   {
@@ -226,6 +460,16 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "food_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
     ]
   },
   {
@@ -239,6 +483,16 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "food_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
     ]
   },
   {
@@ -252,6 +506,16 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "food_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
     ]
   },
   {
@@ -265,6 +529,16 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "food_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "food",
+      "drink",
+      "consumables"
     ]
   },
   {
@@ -274,7 +548,17 @@
     "label": "Boosters",
     "description": "Process eligible existing and newly acquired stacks. Off by default.",
     "default": false,
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "consumables",
+    "controlsGroup": true,
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
+    ]
   },
   {
     "id": "boosters_tier1",
@@ -287,6 +571,15 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "boosters_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
     ]
   },
   {
@@ -300,6 +593,15 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "boosters_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
     ]
   },
   {
@@ -313,6 +615,15 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "boosters_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
     ]
   },
   {
@@ -326,6 +637,15 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "boosters_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
     ]
   },
   {
@@ -339,6 +659,15 @@
       "Keep",
       "Sell",
       "Disassemble"
+    ],
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "boosters_enabled",
+      "equals": true
+    },
+    "keywords": [
+      "boost",
+      "consumables"
     ]
   },
   {
@@ -350,7 +679,16 @@
     "default": 1,
     "min": 0,
     "max": 100,
-    "step": 1
+    "step": 1,
+    "tab": "consumables",
+    "enabledWhen": {
+      "setting": "enabled",
+      "equals": true
+    },
+    "keywords": [
+      "stack",
+      "keep"
+    ]
   },
   {
     "id": "ammo_much_better",
@@ -359,7 +697,16 @@
     "label": "Much Better Ammo",
     "description": "Enable crafting the four extra ammo types when Much Better Ammo is installed. Does nothing without it.",
     "default": false,
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "ammunition",
+    "enabledWhen": {
+      "setting": "ammo",
+      "equals": true
+    },
+    "keywords": [
+      "ammo",
+      "compatibility"
+    ]
   },
   {
     "id": "ammo_dual_wield",
@@ -368,6 +715,15 @@
     "label": "Expanded Dual Wielding / both hands",
     "description": "Check both active weapons using native game APIs; shared ammo is crafted only once.",
     "default": false,
-    "presentation": "switch"
+    "presentation": "switch",
+    "tab": "ammunition",
+    "enabledWhen": {
+      "setting": "ammo",
+      "equals": true
+    },
+    "keywords": [
+      "ammo",
+      "compatibility"
+    ]
   }
 ]

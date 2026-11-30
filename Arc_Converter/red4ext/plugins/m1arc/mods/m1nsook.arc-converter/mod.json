@@ -2,11 +2,41 @@
   "format": 1,
   "id": "m1nsook.arc-converter",
   "name": "Arc Converter - Automatic Item Processing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "민숙 MISO @m1nsook",
   "scope": "Crafting",
   "shortDesc": "Auto-process newly acquired weapons and clothes by tier, craft ammo, and sell junk for eddies",
   "requires": {
-    "m1arc": "1.0.1"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/39454",
+  "description": "Automatically sell or disassemble selected newly acquired weapons and clothing, replenish ammunition, and process junk and consumables. Configure each category independently.",
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "icon": "gear"
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment",
+      "icon": "sword"
+    },
+    {
+      "id": "ammunition",
+      "label": "Ammunition",
+      "icon": "package"
+    },
+    {
+      "id": "junk",
+      "label": "Junk",
+      "icon": "toolbox"
+    },
+    {
+      "id": "consumables",
+      "label": "Consumables",
+      "icon": "cube"
+    }
+  ]
 }

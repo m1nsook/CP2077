@@ -2,11 +2,14 @@
   "format": 1,
   "id": "m1nsook.skipbreach",
   "name": "Daemon",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "author": "민숙 MISO @m1nsook",
   "scope": "Gameplay",
   "shortDesc": "Automatically solve Breach Protocol puzzles",
   "requires": {
-    "m1arc": "1.0.0"
-  }
+    "m1arc": "1.1.0"
+  },
+  "nexusProfile": "m1nsook",
+  "nexusProject": "https://www.nexusmods.com/cyberpunk2077/mods/39379",
+  "description": "Automatically solves untouched Breach Protocol puzzles using the game's native cell-selection system. Enable the feature when you want to skip the puzzle."
 }
