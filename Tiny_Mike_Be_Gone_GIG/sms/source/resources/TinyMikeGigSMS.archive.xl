@@ -1,0 +1,5 @@
+journal:
+  - mod\m1_tinymike_gig\journal\farewell.journal
+localization:
+  onscreens:
+    en-us: mod\m1_tinymike_gig\localization\en-us.json

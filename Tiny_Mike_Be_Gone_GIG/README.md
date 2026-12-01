@@ -1,22 +1,16 @@
 # Tiny Mike Be Gone (GIG)
 
-Standalone narrative gig for Cyberpunk 2077 2.50. Development only: no playable gig or release package yet. The original Tiny Mike Be Gone remains unchanged and is incompatible with the intended gig.
+Standalone narrative gig for Cyberpunk 2077 2.50. Development only; no playable release yet. Original Tiny Mike Be Gone is unchanged and incompatible with this gig.
 
-## Design
+V speaks with Tiny Mike in the Afterlife using original dialogue. After the conversation finishes and V leaves the club, Mike departs and sends V a native SMS. V replies and receives a farewell. Seattle is the proposed destination. No shard, world-sector editing, voice replacement, M1 Arc or custom phone UI.
 
-After Concrete Cage Trap, V speaks to Tiny Mike in the Afterlife using the original dialogue. Once the relevant conversation is complete and V leaves the club, Mike departs. Returning later reveals a collectible farewell shard (working title: One Last Drink; Seattle is the proposed destination). The native journal should track the objectives. No map/sector extraction, no voice replacement, no M1 Arc. CET is for diagnostics only, not a planned runtime requirement.
-
-The departure delay is undecided. Preserve optional Big Pete dialogue where practical. Do not treat proximity, a dialogue UI event, or a guessed vanilla fact as proof of completion. Use a confirmed scene/fact condition and an actual exit boundary. Existing saves that already finished the dialogue require a verified migration strategy. Never destroy the gig NPC or a copy outside the confirmed Afterlife seat.
+Preserve original dialogue, including optional branches where practical. Do not hardcode localized UI labels or transient hub IDs. Do not use the unverified vanilla facts. Confirm conversation completion and exit before removing only the exact Afterlife NPC. Support completed saves. CET is development-only; final logic should use redscript and native journal resources.
 
 ## Development
 
-- [Diagnostic test](docs/diagnostics.md) — first in-game test; no original game assets or release workflow changes.
-- [Codeware entity API](https://github.com/psiberx/cp2077-codeware/wiki)
-- [Custom shards guide](https://wiki.redmodding.org/cyberpunk-2077-modding/modding-guides/quest/creating-custom-shards)
-- [Native gig reference](https://github.com/andreaolivato/cyberpunk-codes/blob/main/docs/new-gig.md)
+- [SMS prototype](docs/sms-prototype.md) — authored journal and localization, command-line build and manual native SMS activation.
+- [Dialogue findings](docs/dialogue-findings.md) and [world survey](docs/world-findings.md).
+- [Shard findings](docs/shard-findings.md) — discontinued route; no further tests.
+- [Localization](docs/localization.md) — all 19 subtitle languages required.
 
-Runtime shard creation, instance data initialization, dialogue completion and exit boundary are unverified. Do not ship until verified. No vanilla bundles are distributed.
-
-## Localization
-
-[All 19 subtitle languages](docs/localization.md) are a release requirement for new written content.
+Native SMS prototype not yet compiled or tested. No release workflow changes.
