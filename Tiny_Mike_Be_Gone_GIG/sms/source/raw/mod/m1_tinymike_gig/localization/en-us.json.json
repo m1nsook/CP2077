@@ -48,13 +48,6 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Thanks, choom. For everything. If our paths cross again, drinks are on me.",
-              "maleVariant": "",
-              "primaryKey": "0",
-              "secondaryKey": "m1-tmg-closing"
-            },
-            {
-              "$type": "localizationPersistenceOnScreenEntry",
               "femaleVariant": "Tiny Mike Be Gone",
               "maleVariant": "",
               "primaryKey": "0",
@@ -83,10 +76,31 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Reply to Tiny Mike's message.",
+              "femaleVariant": "Reply to Tiny Mike.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "m1-tmg-message"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Finish the conversation with Tiny Mike.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "m1-tmg-finish_conversation"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Wait 3 hours.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "m1-tmg-wait"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Receive a message from Tiny Mike.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "m1-tmg-receive"
             }
           ]
         }

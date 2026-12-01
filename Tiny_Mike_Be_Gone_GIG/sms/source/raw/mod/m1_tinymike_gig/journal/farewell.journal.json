@@ -102,27 +102,6 @@
                                     }
                                   ]
                                 }
-                              },
-                              {
-                                "HandleId": "7",
-                                "Data": {
-                                  "$type": "gameJournalPhoneMessage",
-                                  "id": "closing",
-                                  "journalEntryOverrideDataList": [],
-                                  "attachment": null,
-                                  "delay": 2,
-                                  "imageId": {
-                                    "$type": "TweakDBID",
-                                    "$storage": "uint64",
-                                    "$value": "0"
-                                  },
-                                  "isQuestImportant": 1,
-                                  "sender": "NPC",
-                                  "text": {
-                                    "unk1": "0",
-                                    "value": "m1-tmg-closing"
-                                  }
-                                }
                               }
                             ]
                           }
@@ -141,21 +120,21 @@
               }
             },
             {
-              "HandleId": "8",
+              "HandleId": "7",
               "Data": {
                 "$type": "gameJournalPrimaryFolderEntry",
                 "id": "quests",
                 "journalEntryOverrideDataList": [],
                 "entries": [
                   {
-                    "HandleId": "9",
+                    "HandleId": "8",
                     "Data": {
                       "$type": "gameJournalFolderEntry",
                       "id": "street_stories",
                       "journalEntryOverrideDataList": [],
                       "entries": [
                         {
-                          "HandleId": "10",
+                          "HandleId": "9",
                           "Data": {
                             "$type": "gameJournalQuest",
                             "id": "m1_tinymike_gig",
@@ -173,7 +152,7 @@
                             "type": "StreetStory",
                             "entries": [
                               {
-                                "HandleId": "11",
+                                "HandleId": "10",
                                 "Data": {
                                   "$type": "gameJournalQuestPhase",
                                   "id": "main",
@@ -185,7 +164,7 @@
                                   },
                                   "entries": [
                                     {
-                                      "HandleId": "12",
+                                      "HandleId": "11",
                                       "Data": {
                                         "$type": "gameJournalQuestObjective",
                                         "id": "talk",
@@ -194,6 +173,32 @@
                                         "description": {
                                           "unk1": "0",
                                           "value": "m1-tmg-talk"
+                                        },
+                                        "districtID": "",
+                                        "entries": [],
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "12",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "id": "finish_conversation",
+                                        "journalEntryOverrideDataList": [],
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "m1-tmg-finish_conversation"
                                         },
                                         "districtID": "",
                                         "entries": [],
@@ -240,6 +245,58 @@
                                       "HandleId": "14",
                                       "Data": {
                                         "$type": "gameJournalQuestObjective",
+                                        "id": "wait",
+                                        "journalEntryOverrideDataList": [],
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "m1-tmg-wait"
+                                        },
+                                        "districtID": "",
+                                        "entries": [],
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "15",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
+                                        "id": "receive",
+                                        "journalEntryOverrideDataList": [],
+                                        "counter": 0,
+                                        "description": {
+                                          "unk1": "0",
+                                          "value": "m1-tmg-receive"
+                                        },
+                                        "districtID": "",
+                                        "entries": [],
+                                        "itemID": {
+                                          "$type": "TweakDBID",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "locationPrefabRef": {
+                                          "$type": "NodeRef",
+                                          "$storage": "uint64",
+                                          "$value": "0"
+                                        },
+                                        "optional": 0
+                                      }
+                                    },
+                                    {
+                                      "HandleId": "16",
+                                      "Data": {
+                                        "$type": "gameJournalQuestObjective",
                                         "id": "message",
                                         "journalEntryOverrideDataList": [],
                                         "counter": 0,
@@ -266,7 +323,7 @@
                                 }
                               },
                               {
-                                "HandleId": "15",
+                                "HandleId": "17",
                                 "Data": {
                                   "$type": "gameJournalQuestDescription",
                                   "id": "description",

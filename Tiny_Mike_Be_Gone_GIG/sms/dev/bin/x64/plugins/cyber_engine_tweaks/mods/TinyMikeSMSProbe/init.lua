@@ -8,10 +8,9 @@ local entries = {
   thread = {thread, "gameJournalPhoneConversation"},
   opening = {thread .. "/opening", "gameJournalPhoneMessage"},
   reply = {thread .. "/reply_group", "gameJournalPhoneChoiceGroup"},
-  choice = {thread .. "/reply_group/stay_safe", "gameJournalPhoneChoiceEntry"},
-  closing = {thread .. "/closing", "gameJournalPhoneMessage"}
+  choice = {thread .. "/reply_group/stay_safe", "gameJournalPhoneChoiceEntry"}
 }
-local order = {"contact","thread","opening","reply","choice","closing"}
+local order = {"contact","thread","opening","reply","choice"}
 local function log(s) print("[TinyMikeSMS] " .. tostring(s)) end
 local function run(fn)
   local ok, err = pcall(fn)
@@ -58,7 +57,7 @@ function M.finish()
   run(function()
     local j, all = resolve()
     assert(state(j,all.choice)=="Succeeded", "Reply not confirmed; inspect status")
-    activate(j,all,"closing",true)
+    log("Reply confirmed; final gig completion would occur here")
   end)
 end
 registerForEvent("onInit",function() log("Native SMS diagnostic loaded; GetMod('TinyMikeSMSProbe').status()") end)

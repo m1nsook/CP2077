@@ -24,7 +24,7 @@ GetMod("TinyMikeSMSProbe").status()
 GetMod("TinyMikeSMSProbe").finish()
 ```
 
-Expect contact, opening message, reply choice, closing message. Test repeat send/finish and native phone display. No NPC removal, automatic quest triggers or custom fact writes in this test. Quest journal resources are authored but not activated. Actual reply state and notification behavior need runtime verification.
+Expect contact, opening message and reply choice. The finish command only checks the observed reply state. No additional closing SMS is required. Test repeat send/finish and native phone display. The manual send command intentionally bypasses the three-hour gate for isolated SMS testing; it is not the final gameplay implementation. No NPC removal, automatic quest triggers or custom fact writes in this test. Quest journal resources are authored but not activated. Actual reply state and notification behavior need runtime verification.
 
 Uses a mod-owned text-only contact (unknown portrait) to avoid altering existing contacts. Check whether a vanilla Tiny Mike contact exists before finalizing. English dialogue is a provisional original draft; all 19 locales required before release. No external phone UI dependency.
 
