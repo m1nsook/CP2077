@@ -1,115 +1,122 @@
-[
-  {
-    "path": "Arc_Converter",
-    "name": "Arc Converter",
-    "nexus_id": 39454,
-    "m1arc": "Required",
-    "description": "Processes new weapons and clothes by tier (sell or disassemble), crafts ammunition and sells junk.",
-    "status": "auto"
-  },
-  {
-    "path": "NetDeck",
-    "name": "NetWatch Σ MK.1",
-    "nexus_id": 39422,
-    "m1arc": "Required",
-    "description": "NetWatch Σ MK.1 iconic cyberdeck with NETWORM quickhack and M1 Arc controls.",
-    "status": "auto"
-  },
-  {
-    "path": "Daemon",
-    "name": "Daemon",
-    "nexus_id": 39379,
-    "m1arc": "Required",
-    "description": "Automatically solves the original Breach Protocol grid through M1 Arc.",
-    "status": "auto"
-  },
-  {
-    "path": "Weight_Customizer",
-    "name": "Weight Customizer",
-    "nexus_id": 39409,
-    "m1arc": "Required",
-    "description": "Configurable carry capacity (50–5000 kg) with live, reversible M1 Arc settings.",
-    "status": "auto"
-  },
-  {
-    "path": "Free_Chrome",
-    "name": "Free Chrome",
-    "nexus_id": 38695,
-    "m1arc": "Required",
-    "description": "Sets standard cyberware Humanity/Capacity costs to zero with reversible M1 Arc controls.",
-    "status": "auto"
-  },
-  {
-    "path": "Camera_Killer",
-    "name": "Camera Killer",
-    "nexus_id": 38726,
-    "m1arc": "Required",
-    "description": "Shuts down cameras connected to the same network when V disables one camera; configurable in M1 Arc.",
-    "status": "auto"
-  },
-  {
-    "path": "UndiscoverMe",
-    "name": "UndiscoverMe",
-    "nexus_id": 38417,
-    "m1arc": "Required",
-    "description": "Reveals eligible map markers with a native REDscript catalog and M1 Arc settings.",
-    "status": "auto"
-  },
-  {
-    "path": "UndiscoverMe_Teleporter",
-    "name": "UndiscoverMe Teleporter",
-    "nexus_id": 38417,
-    "m1arc": "-",
-    "description": "Optional addon: hold the map's Fast Travel action on an UndiscoverMe pin to teleport. Requires UndiscoverMe core.",
-    "status": "auto",
-    "checks": "deprecated"
-  },
-  {
-    "path": "Tiny_Mike_Be_Gone",
-    "name": "Tiny Mike Be Gone",
-    "nexus_id": 39614,
-    "m1arc": "-",
-    "description": "Remove Tiny Mike NPC from Afterlife club.",
-    "status": "auto"
-  },
-  {
-    "path": "Action_Blocked_Fix",
-    "name": "Action Blocked Fix",
-    "nexus_id": null,
-    "m1arc": "-",
-    "description": "Automatically recovers stuck gameplay restrictions during normal exploration.",
-    "status": "auto"
-  },
-  {
-    "path": "Kineticle",
-    "name": "Kineticle",
-    "nexus_id": 39702,
-    "m1arc": "Optional",
-    "description": "Configurable chassis collision mass and vehicle protection for V, with a choice of settings controllers.",
-    "status": "auto"
-  },
-  {
-    "path": "Serce_Main_Menu_Music",
-    "name": "Serce — Main Menu Music",
-    "nexus_id": 39716,
-    "m1arc": "-",
-    "description": "Replaces main menu music with Serce from 102.0 HKGN FM.",
-    "status": "auto"
-  },
-  {
-    "path": "You_Cant_Run_From_Me_Main_Menu_Music",
-    "name": "You Can't Run From Me — Main Menu Music",
-    "nexus_id": 39717,
-    "m1arc": "-",
-    "description": "Replaces main menu music with You Can't Run From Me from 102.0 HKGN FM.",
-    "status": "auto"
-  },
-  {
-    "path": "Max_Pursuit_Theme",
-    "name": "Max Pursuit Theme",
-    "nexus_id": 39836,
-    "m1arc": "-",
-    "description": "Adds new 5 Star Pursuit Theme",
-    "status": "auto"
-  }
+[{
+        "path": "Arc_Converter",
+        "name": "Arc Converter",
+        "nexus_id": 39454,
+        "m1arc": "Required",
+        "description": "Processes new weapons and clothes by tier (sell or disassemble), crafts ammunition and sells junk.",
+        "status": "auto"
+    },
+    {
+        "path": "NetDeck",
+        "name": "NetWatch Σ MK.1",
+        "nexus_id": 39422,
+        "m1arc": "Required",
+        "description": "NetWatch Σ MK.1 iconic cyberdeck with NETWORM quickhack and M1 Arc controls.",
+        "status": "auto"
+    },
+    {
+        "path": "Daemon",
+        "name": "Daemon",
+        "nexus_id": 39379,
+        "m1arc": "Required",
+        "description": "Automatically solves the original Breach Protocol grid through M1 Arc.",
+        "status": "auto"
+    },
+    {
+        "path": "Weight_Customizer",
+        "name": "Weight Customizer",
+        "nexus_id": 39409,
+        "m1arc": "Required",
+        "description": "Configurable carry capacity (50–5000 kg) with live, reversible M1 Arc settings.",
+        "status": "auto"
+    },
+    {
+        "path": "Free_Chrome",
+        "name": "Free Chrome",
+        "nexus_id": 38695,
+        "m1arc": "Required",
+        "description": "Sets standard cyberware Humanity/Capacity costs to zero with reversible M1 Arc controls.",
+        "status": "auto"
+    },
+    {
+        "path": "Camera_Killer",
+        "name": "Camera Killer",
+        "nexus_id": 38726,
+        "m1arc": "Required",
+        "description": "Shuts down cameras connected to the same network when V disables one camera; configurable in M1 Arc.",
+        "status": "auto"
+    },
+    {
+        "path": "UndiscoverMe",
+        "name": "UndiscoverMe",
+        "nexus_id": 38417,
+        "m1arc": "Required",
+        "description": "Reveals eligible map markers with a native REDscript catalog and M1 Arc settings.",
+        "status": "auto"
+    },
+    {
+        "path": "UndiscoverMe_Teleporter",
+        "name": "UndiscoverMe Teleporter",
+        "nexus_id": 38417,
+        "m1arc": "-",
+        "description": "Optional addon: hold the map's Fast Travel action on an UndiscoverMe pin to teleport. Requires UndiscoverMe core.",
+        "status": "auto",
+        "checks": "deprecated"
+    },
+    {
+        "path": "Tiny_Mike_Be_Gone",
+        "name": "Tiny Mike Be Gone",
+        "nexus_id": 39614,
+        "m1arc": "-",
+        "description": "Remove Tiny Mike NPC from Afterlife club.",
+        "status": "auto"
+    },
+    {
+        "path": "Action_Blocked_Fix",
+        "name": "Action Blocked Fix",
+        "nexus_id": null,
+        "m1arc": "-",
+        "description": "Automatically recovers stuck gameplay restrictions during normal exploration.",
+        "status": "auto"
+    },
+    {
+        "path": "Kineticle",
+        "name": "Kineticle",
+        "nexus_id": 39702,
+        "m1arc": "Optional",
+        "description": "Configurable chassis collision mass and vehicle protection for V, with a choice of settings controllers.",
+        "status": "auto"
+    },
+    {
+        "path": "Serce_Main_Menu_Music",
+        "name": "Serce — Main Menu Music",
+        "nexus_id": 39716,
+        "m1arc": "-",
+        "description": "Replaces main menu music with Serce from 102.0 HKGN FM.",
+        "status": "auto"
+    },
+    {
+        "path": "You_Cant_Run_From_Me_Main_Menu_Music",
+        "name": "You Can't Run From Me — Main Menu Music",
+        "nexus_id": 39717,
+        "m1arc": "-",
+        "description": "Replaces main menu music with You Can't Run From Me from 102.0 HKGN FM.",
+        "status": "auto"
+    },
+    {
+        "path": "Max_Pursuit_Theme",
+        "name": "Max Pursuit Theme",
+        "nexus_id": 39836,
+        "m1arc": "-",
+        "description": "Adds new 5 Star Pursuit Theme",
+        "status": "auto"
+    },
+    {
+        "path": "Progression_Shards",
+        "name": "Progression Shards",
+        "nexus_id": 40382,
+        "m1arc": "Required",
+        "description": "Spawns progression shards",
+        "status": "auto"
+    }
 ]

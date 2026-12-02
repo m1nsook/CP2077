@@ -1,0 +1,110 @@
+[
+  {
+    "id": "spawn_perk_point",
+    "kind": "action",
+    "label": "Perk Shard (+1 Perk Point)",
+    "buttonLabel": "Spawn Perk Shard",
+    "group": "Perks",
+    "description": "Grant one Perk Shard. The game controls how perk points are applied.",
+    "keywords": [
+      "perk",
+      "point"
+    ]
+  },
+  {
+    "id": "spawn_cyberware_capacity",
+    "kind": "action",
+    "label": "Cyberware Capacity Shard (+6)",
+    "buttonLabel": "Spawn Cyberware Shard",
+    "group": "Stats",
+    "description": "Grant one legendary Cyberware Capacity Shard. Permanently increases capacity when applied by the game.",
+    "keywords": [
+      "chrome",
+      "cyberware",
+      "capacity"
+    ]
+  },
+  {
+    "id": "spawn_carry_capacity",
+    "kind": "action",
+    "label": "Carrying Capacity Shard (+2)",
+    "buttonLabel": "Spawn Carry Shard",
+    "group": "Stats",
+    "description": "Grant one Carrying Capacity Shard. This is a Phantom Liberty item; the record may be unavailable without the expansion.",
+    "keywords": [
+      "carry",
+      "weight",
+      "inventory"
+    ]
+  },
+  {
+    "id": "spawn_solo_xp",
+    "kind": "action",
+    "label": "Solo XP Shard (+5000)",
+    "buttonLabel": "Spawn Solo Shard",
+    "group": "Skills",
+    "description": "Grant one large Solo experience shard. Normal skill limits and game rules still apply.",
+    "keywords": [
+      "solo",
+      "experience",
+      "xp",
+      "skill"
+    ]
+  },
+  {
+    "id": "spawn_headhunter_xp",
+    "kind": "action",
+    "label": "Headhunter XP Shard (+5000)",
+    "buttonLabel": "Spawn Headhunter Shard",
+    "group": "Skills",
+    "description": "Grant one large Headhunter experience shard. Normal skill limits and game rules still apply.",
+    "keywords": [
+      "headhunter",
+      "experience",
+      "xp",
+      "skill"
+    ]
+  },
+  {
+    "id": "spawn_netrunner_xp",
+    "kind": "action",
+    "label": "Netrunner XP Shard (+5000)",
+    "buttonLabel": "Spawn Netrunner Shard",
+    "group": "Skills",
+    "description": "Grant one large Netrunner experience shard. Normal skill limits and game rules still apply.",
+    "keywords": [
+      "netrunner",
+      "experience",
+      "xp",
+      "skill"
+    ]
+  },
+  {
+    "id": "spawn_shinobi_xp",
+    "kind": "action",
+    "label": "Shinobi XP Shard (+5000)",
+    "buttonLabel": "Spawn Shinobi Shard",
+    "group": "Skills",
+    "description": "Grant one large Shinobi experience shard. Normal skill limits and game rules still apply.",
+    "keywords": [
+      "shinobi",
+      "experience",
+      "xp",
+      "skill"
+    ]
+  },
+  {
+    "id": "spawn_engineer_xp",
+    "kind": "action",
+    "label": "Engineer XP Shard (+5000)",
+    "buttonLabel": "Spawn Engineer Shard",
+    "group": "Skills",
+    "description": "Grant one large Engineer experience shard. Normal skill limits and game rules still apply.",
+    "keywords": [
+      "engineer",
+      "experience",
+      "xp",
+      "skill"
+    ]
+  }
+]
