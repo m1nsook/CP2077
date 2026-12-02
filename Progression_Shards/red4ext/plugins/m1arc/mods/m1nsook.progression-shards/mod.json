@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "m1nsook.progression-shards",
+  "name": "Progression Shard Spawner",
+  "version": "1.0.0",
+  "scope": "Cheats",
+  "shortDesc": "Grant vanilla progression shards",
+  "requires": {
+    "m1arc": "1.1.1"
+  },
+  "author": "m1nsook",
+  "description": "Grant one vanilla progression shard per button press. Rewards may be consumed automatically and permanently change your character. Make a separate save before use."
+}

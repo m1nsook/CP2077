@@ -111,5 +111,13 @@
     "m1arc": "-",
     "description": "Adds new 5 Star Pursuit Theme",
     "status": "auto"
+  },
+  {
+    "path": "Progression_Shards",
+    "name": "Progression Shard Spawner",
+    "nexus_id": 40382,
+    "m1arc": "Required",
+    "description": "Grants vanilla perk, capacity and skill XP shards through M1 Arc.",
+    "status": "auto"
   }
 ]

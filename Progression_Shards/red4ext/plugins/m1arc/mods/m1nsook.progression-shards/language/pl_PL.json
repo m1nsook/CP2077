@@ -1,0 +1,55 @@
+{
+  "name": "Generator odłamków rozwoju",
+  "shortDesc": "Przyznawaj odłamki rozwoju postaci",
+  "description": "Przyznaje jeden oryginalny odłamek rozwoju na kliknięcie. Nagrody mogą być zużywane automatycznie i trwale zmieniać postać. Przed użyciem utwórz osobny zapis gry.",
+  "settings": {
+    "spawn_perk_point": {
+      "label": "Odłamek atutu (+1 punkt)",
+      "description": "Przyznaje jeden odłamek atutu. Gra decyduje o przyznaniu punktu.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Atuty"
+    },
+    "spawn_cyberware_capacity": {
+      "label": "Odłamek limitu wszczepów (+6)",
+      "description": "Przyznaje jeden legendarny odłamek limitu wszczepów. Po zastosowaniu trwale zwiększa limit.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Statystyki"
+    },
+    "spawn_carry_capacity": {
+      "label": "Odłamek udźwigu (+2)",
+      "description": "Przyznaje jeden odłamek udźwigu. To przedmiot z dodatku Phantom Liberty; bez dodatku może być niedostępny.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Statystyki"
+    },
+    "spawn_solo_xp": {
+      "label": "Odłamek PD: Solo (+5000)",
+      "description": "Przyznaje jeden duży odłamek PD umiejętności Solo. Nadal obowiązują limity i zasady gry.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Umiejętności"
+    },
+    "spawn_headhunter_xp": {
+      "label": "Odłamek PD: Łowca głów (+5000)",
+      "description": "Przyznaje jeden duży odłamek PD umiejętności Łowca głów. Nadal obowiązują limity i zasady gry.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Umiejętności"
+    },
+    "spawn_netrunner_xp": {
+      "label": "Odłamek PD: Netrunner (+5000)",
+      "description": "Przyznaje jeden duży odłamek PD umiejętności Netrunner. Nadal obowiązują limity i zasady gry.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Umiejętności"
+    },
+    "spawn_shinobi_xp": {
+      "label": "Odłamek PD: Shinobi (+5000)",
+      "description": "Przyznaje jeden duży odłamek PD umiejętności Shinobi. Nadal obowiązują limity i zasady gry.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Umiejętności"
+    },
+    "spawn_engineer_xp": {
+      "label": "Odłamek PD: Inżynier (+5000)",
+      "description": "Przyznaje jeden duży odłamek PD umiejętności Inżynier. Nadal obowiązują limity i zasady gry.",
+      "buttonLabel": "Przyznaj odłamek",
+      "group": "Umiejętności"
+    }
+  }
+}
