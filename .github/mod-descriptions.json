@@ -78,5 +78,16 @@
       "r6/audioware/FiveStarTheme/manifest.yml",
       "r6/audioware/FiveStarTheme/five_star_theme.ogg"
     ]
+  },
+  "Progression_Shards": {
+    "name": "Progression Shard Spawner",
+    "summary": "Grants vanilla perk, cyberware capacity, carrying capacity and skill XP shards through M1 Arc. Requires RED4ext, REDscript and M1 Arc 1.1.1+. CET is not required. The carrying capacity shard may require Phantom Liberty. Rewards may permanently change your character.",
+    "required_files": [
+      "r6/scripts/progressionshards/ProgressionShards.reds",
+      "red4ext/plugins/m1arc/mods/m1nsook.progression-shards/mod.json",
+      "red4ext/plugins/m1arc/mods/m1nsook.progression-shards/settings.json",
+      "red4ext/plugins/m1arc/mods/m1nsook.progression-shards/language/pl_PL.json",
+      "red4ext/plugins/m1arc/mods/m1nsook.progression-shards/language/ko_KR.json"
+    ]
   }
 }
